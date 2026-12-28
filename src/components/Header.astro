@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site, whatsappUrl } from '../data/site';
+import { site, whatsapps, whatsappUrl } from '../data/site';
 import { servicos } from '../data/servicos';
 import { cidadesPorRegiao, cidadePath } from '../data/cidades';
 
@@ -12,7 +12,10 @@ const regioes = cidadesPorRegiao();
   <div class="topbar">
     <div class="container topbar-inner">
       <span><span class="pulse" aria-hidden="true"></span> Plantão 24 horas · todos os dias, inclusive feriados</span>
-      <a href={site.tel} class="topbar-phone"><Icon name="phone" size={16} /> {site.phoneDisplay}</a>
+      <span class="topbar-phones">
+        <a href={whatsappUrl(undefined, 0)} target="_blank" rel="noopener" class="topbar-phone"><Icon name="whatsapp" size={16} /> {whatsapps[0].display}</a>
+        <a href={whatsappUrl(undefined, 1)} target="_blank" rel="noopener" class="topbar-phone"><Icon name="whatsapp" size={16} /> {whatsapps[1].display}</a>
+      </span>
     </div>
   </div>
   <div class="container header-inner">
@@ -87,7 +90,8 @@ const regioes = cidadesPorRegiao();
             </ul>
           </details>
           <a href="/blog/">Dicas</a>
-          <a href={site.tel}><Icon name="phone" size={18} /> Ligar: {site.phoneDisplay}</a>
+          <a href={whatsappUrl(undefined, 0)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp {whatsapps[0].display}</a>
+          <a href={whatsappUrl(undefined, 1)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp {whatsapps[1].display}</a>
         </nav>
       </details>
     </div>

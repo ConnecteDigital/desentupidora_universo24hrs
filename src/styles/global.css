@@ -468,3 +468,18 @@ body:has(.nav-mobile[open]) .float-cta { display: none; }
 /* lista de serviços na página da cidade */
 .prose ul li a { font-weight: 700; }
 @media (max-width: 600px) { .service-photo-empty { aspect-ratio: 3 / 1; } .service-photo-empty svg { width: 56px; height: 56px; } }
+
+/* segundo WhatsApp (no lugar do antigo botão de ligar) */
+.btn-wa2 { background: #fff; color: var(--navy-900); border-color: var(--wa); }
+.btn-wa2 svg { color: var(--wa); }
+.btn-wa2:hover { background: #effaf3; }
+.topbar-phones { display: inline-flex; gap: 16px; }
+.float-cta { flex-direction: column-reverse; align-items: flex-end; }
+.float-wa2 { width: 54px; height: 54px; background: #fff; color: var(--wa); border: 2px solid var(--wa); animation: none; }
+@media (max-width: 700px) {
+  .float-cta { flex-direction: row-reverse; }
+  .float-wa2 { height: 54px; color: var(--wa); }
+  .float-wa2 span { color: var(--navy-900); }
+  .float-wa, .float-wa2 { font-size: 1rem; letter-spacing: .02em; gap: 6px; padding: 0 8px; }
+}
+@media (max-width: 480px) { .topbar-phones { display: none; } }
