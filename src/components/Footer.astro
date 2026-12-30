@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site, whatsapps, whatsappUrl } from '../data/site';
+import { site, whatsappUrl } from '../data/site';
 import { servicos } from '../data/servicos';
 import { cidades, cidadePath } from '../data/cidades';
 
@@ -14,8 +14,8 @@ const year = new Date().getFullYear();
       <Logo variant="footer" />
       <p>Desentupidora e limpa fossa 24 horas em Campinas e região. Atendimento todos os dias, inclusive fins de semana e feriados, em {cidades.length} cidades.</p>
       <ul class="footer-contact">
-        <li><a href={whatsappUrl(undefined, 0)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp {whatsapps[0].display}</a></li>
-        <li><a href={whatsappUrl(undefined, 1)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp {whatsapps[1].display}</a></li>
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>
+        <li><a href={site.tel}><Icon name="phone" size={18} /> {site.phoneDisplay}</a></li>
         <li><Icon name="clock" size={18} /> Aberto 24 horas, todos os dias</li>
       </ul>
     </div>

@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { whatsapps, whatsappUrl } from '../data/site';
+import { site, whatsappUrl } from '../data/site';
 
 interface Props {
   message?: string;
@@ -11,10 +11,10 @@ const { message, size = 'lg' } = Astro.props;
 ---
 
 <div class="cta-buttons">
-  <a class={`btn btn-wa btn-${size}`} href={whatsappUrl(message, 0)} target="_blank" rel="noopener">
-    <Icon name="whatsapp" size={22} /> WhatsApp {whatsapps[0].display}
+  <a class={`btn btn-wa btn-${size}`} href={whatsappUrl(message)} target="_blank" rel="noopener">
+    <Icon name="whatsapp" size={22} /> Chamar no WhatsApp
   </a>
-  <a class={`btn btn-wa2 btn-${size}`} href={whatsappUrl(message, 1)} target="_blank" rel="noopener">
-    <Icon name="whatsapp" size={22} /> WhatsApp {whatsapps[1].display}
+  <a class={`btn btn-call btn-${size}`} href={site.tel}>
+    <Icon name="phone" size={20} /> Ligar {site.phoneDisplay}
   </a>
 </div>

@@ -1,13 +1,13 @@
 ---
 import Icon from './Icon.astro';
-import { whatsapps, whatsappUrl } from '../data/site';
+import { site, whatsappUrl } from '../data/site';
 ---
 
 <div class="float-cta">
-  <a class="float-wa float-wa2" href={whatsappUrl(undefined, 1)} target="_blank" rel="noopener" aria-label={`Chamar no WhatsApp ${whatsapps[1].display}`}>
-    <Icon name="whatsapp" size={26} /> <span>{whatsapps[1].display}</span>
+  <a class="float-call" href={site.tel} aria-label="Ligar agora">
+    <Icon name="phone" size={22} /> <span>Ligar</span>
   </a>
-  <a class="float-wa" href={whatsappUrl(undefined, 0)} target="_blank" rel="noopener" aria-label={`Chamar no WhatsApp ${whatsapps[0].display}`}>
-    <Icon name="whatsapp" size={30} /> <span>{whatsapps[0].display}</span>
+  <a class="float-wa" href={whatsappUrl()} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+    <Icon name="whatsapp" size={30} /> <span>WhatsApp</span>
   </a>
 </div>
